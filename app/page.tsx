@@ -9,7 +9,7 @@ type ChatMessage = { role: "user" | "assistant"; text: string };
 
 const links = {
   github: "https://github.com/Solomon1022",
-  sequflow: "https://www.sequflow.com",
+  sequflow: "http://sequflow.com",
   sequflowApp: "https://app.sequflow.com",
   sequflowRepo: "https://github.com/Solomon1022/sequflow",
   bulby: "https://my-website-pi-seven-66.vercel.app/",
@@ -375,16 +375,18 @@ export default function Home() {
         <div className="stat-cell stat-cell--focus"><strong>AI<span> × </span>Web</strong><span>{t.statFocus}</span></div>
       </section>
 
-      <section className="section container about-section" id="about">
-        <div className="section-kicker"><span>01</span>{t.aboutKicker}</div>
-        <div className="about-grid">
-          <div><h2 className="section-title">{t.aboutTitle}</h2></div>
-          <div className="about-copy"><p>{t.aboutP1}</p><p>{t.aboutP2}</p></div>
-        </div>
-        <div className="facts-grid">
-          <div className="fact-card"><span className="fact-label">{t.education}</span><strong>{t.educationValue}</strong><small>{t.grad}</small></div>
-          <div className="fact-card"><span className="fact-label">{t.working}</span><strong>{t.workingValue}</strong></div>
-          <div className="fact-card"><span className="fact-label">{t.base}</span><strong>{t.baseValue}</strong></div>
+      <section className="section about-section" id="about">
+        <div className="container">
+          <div className="section-kicker"><span>01</span>{t.aboutKicker}</div>
+          <div className="about-grid">
+            <div><h2 className="section-title">{t.aboutTitle}</h2></div>
+            <div className="about-copy"><p>{t.aboutP1}</p><p>{t.aboutP2}</p></div>
+          </div>
+          <div className="facts-grid">
+            <div className="fact-card"><span className="fact-label">{t.education}</span><strong>{t.educationValue}</strong><small>{t.grad}</small></div>
+            <div className="fact-card"><span className="fact-label">{t.working}</span><strong>{t.workingValue}</strong></div>
+            <div className="fact-card"><span className="fact-label">{t.base}</span><strong>{t.baseValue}</strong></div>
+          </div>
         </div>
       </section>
 
@@ -396,9 +398,9 @@ export default function Home() {
             {projects.map((project) => {
               const desc = project.id === "sequflow" ? t.sequflowDesc : project.id === "bulby" ? t.bulbyDesc : project.id === "study" ? t.studyDesc : t.fanDesc;
               const role = project.id === "sequflow" ? t.sequflowRole : project.id === "bulby" ? t.bulbyRole : project.id === "study" ? t.studyRole : t.fanRole;
-              const demo = project.id === "sequflow" ? links.sequflowApp : project.id === "bulby" ? links.bulby : project.id === "fan" ? links.fanArchive : null;
+              const demo = project.id === "sequflow" ? links.sequflow : project.id === "bulby" ? links.bulby : project.id === "fan" ? links.fanArchive : null;
               const repo = project.id === "sequflow" ? links.sequflowRepo : project.id === "bulby" ? links.bulbyRepo : project.id === "study" ? links.studyRepo : project.id === "fan" ? links.portfolioRepo : null;
-              const titleLink = project.id === "bulby" ? links.bulby : project.id === "fan" ? links.fanArchive : null;
+              const titleLink = project.id === "sequflow" ? links.sequflow : project.id === "bulby" ? links.bulby : project.id === "fan" ? links.fanArchive : null;
               return (
                 <article className={`project-card project-card--${project.id}`} key={project.id}>
                   <ProjectVisual id={project.id} />
@@ -420,10 +422,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section container experience-section" id="experience">
-        <div className="section-kicker"><span>03</span>{t.experienceKicker}</div>
-        <div className="experience-grid"><div><h2 className="section-title">{t.experienceTitle}</h2><p className="section-intro">{language === "zh" ? "从商家沟通到内容交付，理解业务目标如何转化为具体执行。" : "Turning merchant needs and business goals into an actionable content workflow."}</p></div>
-          <article className="experience-card"><div className="experience-top"><div><span className="experience-type">CONTENT OPERATIONS</span><h3>{t.xhsTitle}</h3></div><span className="experience-date">{t.xhsDate}</span></div><p className="experience-intro">{t.xhsIntro}</p><ul><li>{t.xhs1}</li><li>{t.xhs2}</li><li>{t.xhs3}</li><li>{t.xhs4}</li><li>{t.xhs5}</li></ul><p className="experience-footnote">{t.xhsFoot}</p></article>
+      <section className="section experience-section" id="experience">
+        <div className="container">
+          <div className="section-kicker"><span>03</span>{t.experienceKicker}</div>
+          <div className="experience-grid"><div><h2 className="section-title">{t.experienceTitle}</h2><p className="section-intro">{language === "zh" ? "从商家沟通到内容交付，理解业务目标如何转化为具体执行。" : "Turning merchant needs and business goals into an actionable content workflow."}</p></div>
+            <article className="experience-card"><div className="experience-top"><div><span className="experience-type">CONTENT OPERATIONS</span><h3>{t.xhsTitle}</h3></div><span className="experience-date">{t.xhsDate}</span></div><p className="experience-intro">{t.xhsIntro}</p><ul><li>{t.xhs1}</li><li>{t.xhs2}</li><li>{t.xhs3}</li><li>{t.xhs4}</li><li>{t.xhs5}</li></ul><p className="experience-footnote">{t.xhsFoot}</p></article>
+          </div>
         </div>
       </section>
 
@@ -438,17 +442,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section container creative-section">
-        <div className="section-kicker"><span>05</span>{t.creativeKicker}</div>
-        <div className="creative-grid"><div className="creative-copy"><h2 className="section-title">{t.creativeTitle}</h2><p className="section-intro">{t.creativeDesc}</p><div className="creative-legend"><span><i className="legend-dot legend-dot--red" /> ORIGINAL CHARACTER</span><span><i className="legend-dot legend-dot--gray" /> PRODUCT MASCOT</span></div></div>
-          <div className="creative-art-grid">
-            <div className="oc-grid">
-              <div className="creative-art"><Image src="/assets/oc-glasses-crop.png" alt="原创 OC 开心版" width={600} height={600} /></div>
-              <div className="creative-art"><Image src="/assets/oc-expression-open-crop.png" alt="原创 OC 张嘴版" width={600} height={600} /></div>
-              <div className="creative-art"><Image src="/assets/oc-expression-calm-crop.png" alt="原创 OC 平静版" width={600} height={600} /></div>
-              <div className="creative-art"><Image src="/assets/oc-expression-glasses-crop.png" alt="原创 OC 戴眼镜版" width={600} height={600} /></div>
+      <section className="section creative-section">
+        <div className="container">
+          <div className="section-kicker"><span>05</span>{t.creativeKicker}</div>
+          <div className="creative-grid"><div className="creative-copy"><h2 className="section-title">{t.creativeTitle}</h2><p className="section-intro">{t.creativeDesc}</p><div className="creative-legend"><span><i className="legend-dot legend-dot--red" /> ORIGINAL CHARACTER</span><span><i className="legend-dot legend-dot--gray" /> PRODUCT MASCOT</span></div></div>
+            <div className="creative-art-grid">
+              <div className="oc-grid">
+                <div className="creative-art"><Image src="/assets/oc-glasses-crop.png" alt="原创 OC 开心版" width={600} height={600} /></div>
+                <div className="creative-art"><Image src="/assets/oc-expression-open-crop.png" alt="原创 OC 张嘴版" width={600} height={600} /></div>
+                <div className="creative-art"><Image src="/assets/oc-expression-calm-crop.png" alt="原创 OC 平静版" width={600} height={600} /></div>
+                <div className="creative-art"><Image src="/assets/oc-expression-glasses-crop.png" alt="原创 OC 戴眼镜版" width={600} height={600} /></div>
+              </div>
+              <div className="creative-art creative-art--bulby"><Image src="/assets/bulby-mascot.png" alt="Bulby 灯泡小助手手绘形象" width={360} height={640} /><span>{t.bulbyLabel}</span></div>
             </div>
-            <div className="creative-art creative-art--bulby"><Image src="/assets/bulby-mascot.png" alt="Bulby 灯泡小助手手绘形象" width={360} height={640} /><span>{t.bulbyLabel}</span></div>
           </div>
         </div>
       </section>
